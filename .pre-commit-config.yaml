@@ -1,0 +1,21 @@
+# Pre-commit hooks for python-boilerplate
+# See https://pre-commit.com for more information
+
+repos:
+  # Ruff - Fast Python linter and formatter (replaces flake8, black, isort)
+  - repo: https://github.com/astral-sh/ruff-pre-commit
+    rev: v0.9.0
+    hooks:
+      - id: ruff
+        args: [--fix]
+        types_or: [python]
+      - id: ruff-format
+        types_or: [python]
+
+  # Ty - Astral's fast type checker
+  - repo: https://github.com/astral-sh/ty-pre-commit
+    rev: v0.1.0
+    hooks:
+      - id: ty
+        types_or: [python]
+

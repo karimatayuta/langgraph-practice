@@ -1,0 +1,62 @@
+[tools]
+python = "3.13"
+
+[tasks.test]
+description = "Run tests (parallel)"
+run = "uv run pytest -v"
+
+[tasks.test-cov]
+description = "Run tests with coverage report"
+run = "uv run pytest --cov=src --cov-report=term-missing --cov-report=html"
+
+[tasks.test-fast]
+description = "Run tests, stop at first failure"
+run = "uv run pytest -v -x"
+
+[tasks.lint]
+description = "Check code style with ruff"
+run = "uv run ruff check src tests"
+
+[tasks.lint-fix]
+description = "Fix code style issues"
+run = "uv run ruff check --fix src tests"
+
+[tasks.format]
+description = "Format code with ruff"
+run = "uv run ruff format src tests"
+
+[tasks.format-check]
+description = "Check code formatting (CI)"
+run = "uv run ruff format --check src tests"
+
+[tasks.type-ty]
+description = "Run ty type checker"
+run = "uv run ty check"
+
+[tasks.type-pyright]
+description = "Run Pyright type checker"
+run = "uv run pyright src"
+
+[tasks.type]
+description = "Run all type checkers"
+depends = ["type-ty", "type-pyright"]
+
+[tasks.check]
+description = "Run lint + type + test"
+depends = ["lint", "type", "test"]
+
+[tasks.all]
+description = "Run format + lint-fix + type + test"
+run = [
+    "uv run ruff format src tests",
+    "uv run ruff check --fix src tests",
+]
+depends = ["type", "test"]
+
+[tasks.ci]
+description = "Simulate CI/CD pipeline"
+depends = ["format-check", "lint", "type", "test-cov"]
+
+[tasks.pre-commit-all]
+description = "Run all pre-commit hooks"
+run = "uv run pre-commit run --all-files"
